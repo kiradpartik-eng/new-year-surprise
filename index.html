@@ -114,10 +114,15 @@ footer{font:11px Arial,sans-serif;color:#b99baa;margin-top:24px}
   <p>I hope this year is as beautiful as the happiness you bring into my life.</p>
   <h2>I love you mele baachde 🫂🤌</h2>
   <p>Forever with love,<br><strong>— Betu</strong></p>
-  <button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Play soft romantic music</button>
-  <p class="small">Tap the button to play/pause your little melody.</p>
+  <button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Play Jug Jug Jeeve</button>
+  <p class="small">Tap to play/pause Jug Jug Jeeve. It starts from the male vocal line.</p>
  </div>
 </section>
+
+<audio id="mySong" preload="metadata" playsinline>
+ <source src="newyear-song.mp3" type="audio/mpeg">
+ Your browser does not support audio playback.
+</audio>
 
 <script>
 function show(id){
@@ -143,26 +148,41 @@ function updateTimer(){
 }
 updateTimer();setInterval(updateTimer,1000);
 
-// Original soft ambient melody generated in the browser; no external song is used.
-let audioCtx=null,master=null,musicOn=false,melodyTimer=null,noteIndex=0;
-const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
-function playNote(){
- if(!audioCtx||!musicOn)return;
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
- osc.type='sine';osc.frequency.value=notes[noteIndex%notes.length];
- gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
- gain.gain.exponentialRampToValueAtTime(0.055,audioCtx.currentTime+0.15);
- gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+1.8);
- osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+1.9);
- noteIndex++;
-}
+// Uploaded song: starts at the first clearly identified male lead verse.
+const mySong=document.getElementById('mySong');
+const musicBtn=document.getElementById('musicBtn');
+const MALE_VOCAL_START=16.1; // seconds: opening male verse entry
+let musicStarted=false;
+mySong.volume=0.78;
+mySong.addEventListener('ended',()=>{
+ mySong.currentTime=MALE_VOCAL_START;
+ mySong.play().catch(()=>{
+  musicBtn.textContent='♫ Tap to play Jug Jug Jeeve';
+ });
+});
 async function toggleMusic(){
- if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.45;master.connect(audioCtx.destination);}
- if(audioCtx.state==='suspended')await audioCtx.resume();
- musicOn=!musicOn;
- const btn=document.getElementById('musicBtn');
- if(musicOn){playNote();melodyTimer=setInterval(playNote,850);btn.textContent='♫ Pause soft romantic music';}
- else{clearInterval(melodyTimer);btn.textContent='♫ Play soft romantic music';}
+ try{
+  if(mySong.paused){
+   if(!musicStarted){
+    if(mySong.readyState<1){
+     await new Promise((resolve,reject)=>{
+      mySong.addEventListener('loadedmetadata',resolve,{once:true});
+      mySong.addEventListener('error',reject,{once:true});
+     });
+    }
+    mySong.currentTime=MALE_VOCAL_START;
+    musicStarted=true;
+   }
+   await mySong.play();
+   musicBtn.textContent='♫ Pause Jug Jug Jeeve';
+  }else{
+   mySong.pause();
+   musicBtn.textContent='♫ Play Jug Jug Jeeve';
+  }
+ }catch(error){
+  musicBtn.textContent='♫ Music unavailable — check MP3 file';
+  console.error('Music playback error:',error);
+ }
 }
 
 // Lightweight celebratory fireworks.
