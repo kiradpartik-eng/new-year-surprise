@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d1d">
+<title>For My Jaanu ❤️ | New Year 2027</title>
+<style>
+:root{--pink:#ff8fb1;--cream:#fff0e8;--bg:#160d1d;--muted:#d8bdca}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#49233f 0,#241329 38%,#100b16 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:28px 18px;text-align:center}
+.screen.active{display:flex}
+.panel{width:min(680px,100%);padding:34px 24px;border:1px solid #ffb5ce55;border-radius:26px;background:#ffffff0b;box-shadow:0 20px 80px #0007;backdrop-filter:blur(10px)}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--pink);font:12px Arial,sans-serif}
+h1{font-size:clamp(36px,9vw,66px);line-height:1.08;margin:18px 0;color:#fff0f4;font-weight:normal}
+h2{font-size:clamp(27px,6vw,40px);font-weight:normal;color:#ffd5e2}
+p{font-size:18px;line-height:1.8;color:#f2dce6}
+.small{font:13px Arial,sans-serif;color:var(--muted)}
+input{width:min(290px,100%);padding:15px;border:1px solid #ffb5ce88;border-radius:30px;background:#ffffff12;color:white;text-align:center;outline:none;margin:12px 0}
+input::placeholder{color:#d8bdca}
+.btn{border:0;border-radius:30px;padding:14px 25px;background:linear-gradient(135deg,#ff9cba,#e85d91);color:#301324;font-weight:bold;cursor:pointer;margin:8px;box-shadow:0 8px 25px #e85d9140}
+.btn.secondary{background:#ffffff16;color:#ffe5ed;border:1px solid #ffffff30}
+#error{color:#ffb2c7;min-height:22px;font:14px Arial,sans-serif}
+.heart{font-size:38px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.letter{text-align:left;white-space:pre-line}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:25px 0}
+.card{padding:20px;border:1px solid #ffb5ce44;border-radius:18px;background:#ffffff0c}
+.card h3{color:#ffc4d6;font-weight:normal}
+.count{font:clamp(25px,7vw,44px) Arial,sans-serif;color:#fff}
+.count span{display:block;font-size:11px;letter-spacing:2px;color:var(--pink);margin-top:6px}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.screen .panel{position:relative;z-index:1}
+footer{font:11px Arial,sans-serif;color:#b99baa;margin-top:24px}
+@media(max-width:420px){.panel{padding:28px 18px}.letter p{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+
+<section class="screen active" id="lock">
+ <div class="panel">
+  <div class="heart">♡</div>
+  <div class="eyebrow">A little surprise, made with love</div>
+  <h1>For My Jaanu</h1>
+  <p>Ek chhoti si duniya sirf tumhare liye… ❤️</p>
+  <p class="small">Enter our secret date to open your surprise</p>
+  <input id="password" type="password" inputmode="numeric" placeholder="Secret password" maxlength="12">
+  <br><button class="btn" onclick="unlock()">Open My Surprise ♡</button>
+  <div id="error"></div>
+  <footer>Made with love by Betu</footer>
+ </div>
+</section>
+
+<section class="screen" id="welcome">
+ <div class="panel">
+  <div class="eyebrow">To the one who makes life beautiful</div>
+  <h1>Jaanu, this is for you.</h1>
+  <p>Before the year begins, I wanted to remind you how special you are to me.</p>
+  <div class="heart">♥</div>
+  <button class="btn" onclick="show('countdown')">Let's begin ✨</button>
+ </div>
+</section>
+
+<section class="screen" id="countdown">
+ <div class="panel">
+  <div class="eyebrow">A new chapter is waiting</div>
+  <h1>Counting down to 2027</h1>
+  <p>May the coming year bring us more smiles, hugs and beautiful memories.</p>
+  <div class="count" id="timer">Loading…</div>
+  <p class="small">No matter what the clock says, my favourite moment is being with you.</p>
+  <button class="btn" onclick="show('letter')">A letter for you 💌</button>
+ </div>
+</section>
+
+<section class="screen" id="letter">
+ <div class="panel">
+  <div class="eyebrow">From Betu, with all my heart</div>
+  <h1>My Jaanu,</h1>
+  <div class="letter">
+   <p>Sometimes words feel too small to explain what someone means to us. Still, today I want to try.</p>
+   <p>You make ordinary days feel special. Your smile, your little talks, your presence — all these things mean more to me than I can properly say.</p>
+   <p>I don't promise that every day will be perfect. But I promise to keep choosing you, to listen, to understand, to support you, and to make efforts even on the difficult days.</p>
+   <p>As we step into 2027, I wish for us to grow together, laugh together, and create memories that we will look back on with the biggest smiles. I hope this year gives you every reason to feel loved, valued and happy.</p>
+   <p>Thank you for being you. You are precious to me, Jaanu.</p>
+   <p><strong>I love you mele baachde 🫂🤌</strong></p>
+   <p>Always yours,<br><strong>Betu ❤️</strong></p>
+  </div>
+  <button class="btn" onclick="show('wishes')">One more thing… 🌷</button>
+ </div>
+</section>
+
+<section class="screen" id="wishes">
+ <div class="panel">
+  <div class="eyebrow">My wishes for you</div>
+  <h1>In 2027, I wish you…</h1>
+  <div class="cards">
+   <div class="card"><h3>🌸 Endless happiness</h3><p>May your smile never lose its shine.</p></div>
+   <div class="card"><h3>✨ Beautiful growth</h3><p>May your dreams come closer every day.</p></div>
+   <div class="card"><h3>🫂 Warm hugs</h3><p>May you always feel safe, loved and understood.</p></div>
+   <div class="card"><h3>❤️ More us</h3><p>More conversations, silly moments and memories together.</p></div>
+  </div>
+  <button class="btn" onclick="show('final')">Open your final surprise 🎆</button>
+ </div>
+</section>
+
+<section class="screen" id="final">
+ <div class="panel">
+  <div class="eyebrow">A new year, and the same favourite person</div>
+  <div class="heart">❤️</div>
+  <h1>Happy New Year 2027, Jaanu!</h1>
+  <p>I hope this year is as beautiful as the happiness you bring into my life.</p>
+  <h2>I love you mele baachde 🫂🤌</h2>
+  <p>Forever with love,<br><strong>— Betu</strong></p>
+  <button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Play soft romantic music</button>
+  <p class="small">Tap the button to play/pause your little melody.</p>
+ </div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='final') startFireworks();
+}
+function unlock(){
+ const value=document.getElementById('password').value;
+ if(value==='2907'){document.getElementById('error').textContent='';show('welcome');}
+ else{document.getElementById('error').textContent='Wrong password, Jaanu. Try our special date ❤️';}
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+function updateTimer(){
+ const diff=target-Date.now();
+ const el=document.getElementById('timer');
+ if(diff<=0){el.innerHTML='2027 is here! ❤️';return;}
+ const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),
+ mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
+ el.innerHTML=`${days} : ${hours} : ${mins} : ${secs}<div style="font-size:11px;letter-spacing:2px;color:#ff9cba;margin-top:9px">DAYS　　 HOURS　 MINUTES　 SECONDS</div>`;
+}
+updateTimer();setInterval(updateTimer,1000);
+
+// Original soft ambient melody generated in the browser; no external song is used.
+let audioCtx=null,master=null,musicOn=false,melodyTimer=null,noteIndex=0;
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+function playNote(){
+ if(!audioCtx||!musicOn)return;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=notes[noteIndex%notes.length];
+ gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(0.055,audioCtx.currentTime+0.15);
+ gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+1.8);
+ osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+1.9);
+ noteIndex++;
+}
+async function toggleMusic(){
+ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.45;master.connect(audioCtx.destination);}
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ musicOn=!musicOn;
+ const btn=document.getElementById('musicBtn');
+ if(musicOn){playNote();melodyTimer=setInterval(playNote,850);btn.textContent='♫ Pause soft romantic music';}
+ else{clearInterval(melodyTimer);btn.textContent='♫ Play soft romantic music';}
+}
+
+// Lightweight celebratory fireworks.
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let particles=[],fireworkLoop=false;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+addEventListener('resize',resize);resize();
+function burst(){
+ const x=Math.random()*innerWidth,y=Math.random()*innerHeight*.65;
+ for(let i=0;i<55;i++){const a=Math.PI*2*i/55,s=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70+Math.random()*25,hue:320+Math.random()*60});}
+}
+function animate(){
+ if(!fireworkLoop)return;
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ if(Math.random()<.045)burst();
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fillStyle=`hsla(${p.hue},100%,75%,${p.life/90})`;ctx.fill();}
+ requestAnimationFrame(animate);
+}
+function startFireworks(){if(!fireworkLoop){fireworkLoop=true;animate();}}
+</script>
+</body>
+</html>
